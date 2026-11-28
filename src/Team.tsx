@@ -26,6 +26,8 @@ import {
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ViewIcon } from "@hugeicons/core-free-icons";
 
 import {
   type TeamState,
@@ -46,6 +48,7 @@ import {
 } from "./data";
 import { useTeamUrlState } from "./useTeamUrlState";
 import PlayerDetails from "./PlayerDetails";
+import RosterDetails from "./RosterDetails";
 import PlayerTable from "./PlayerTable";
 import Inducements from "./Inducements";
 import { downloadPDF } from "./downloadPDF";
@@ -77,6 +80,9 @@ function Team() {
   // Store the state of the player details dialog and the selected player number
   const [showPlayerDetails, setShowPlayerDetails] = useState(false);
   const [showPlayerNumber, setShowPlayerNumber] = useState<number>(0);
+
+  // Store the state of the roster details dialog
+  const [showRosterDetails, setShowRosterDetails] = useState(false);
 
   // Store the selected player number, or 0 if no player is selected for swapping
   const [swapPlayerNumber, setSwapPlayerNumber] = useState<number>(0);
@@ -116,7 +122,7 @@ function Team() {
     return (roster.playerProfiles.includes(p) ||
       p.playsFor?.includes(ANY_TEAM) ||
       p.playsFor?.includes(roster.leagues[t.league - 1]) ||
-      p.playsFor?.some((r) => roster.specialRules.includes(r)) ||
+      p.playsFor?.some((x) => roster.specialRules.includes(x)) ||
       (t.favouredOf && p.playsFor?.includes(roster.favouredOf[t.favouredOf - 1]))) as boolean;
   }
 
@@ -128,7 +134,7 @@ function Team() {
     if (variant !== team.variant) {
       const budget = variant === "sevens" ? 600_000 : 1_000_000;
       const players = team.players.map((player) => {
-        return player ? { ...player, veteran: undefined } : null;  // Clear veteran property
+        return player ? { ...player, veteran: undefined } : null; // Clear veteran property
       });
       setTeam({
         ...team,
@@ -409,7 +415,7 @@ function Team() {
   }
 
   /** Render a player characteristic. */
-  function renderChar(player: Player, char: Char): JSX.Element {
+  function renderPlayerChar(player: Player, char: Char): JSX.Element {
     const profile = getPlayerProfile(player);
     let className = "";
     if (player[char] === 1) {
@@ -433,8 +439,9 @@ function Team() {
       );
     } else if (profile && char === "av") {
       return <span className={className}>{profile.av + (player.av || 0) + "+"}</span>;
+    } else {
+      return <span></span>; // Should never happen
     }
-    return <span></span>;
   }
 
   /** Set the team captain if the team has the team captain special rule. */
@@ -585,7 +592,16 @@ function Team() {
               </td>
             </tr>
             <tr>
-              <td>Roster:</td>
+              <td>
+                <Button
+                  variant={null}
+                  className="w-full px-0 cursor-pointer"
+                  onClick={() => setShowRosterDetails(true)}
+                >
+                  Roster:
+                  <HugeiconsIcon icon={ViewIcon} className="ml-auto" />
+                </Button>
+              </td>
               <td>
                 <Combobox
                   items={rosters.map((roster) => ({ label: roster.name, value: roster.key }))}
@@ -879,24 +895,6 @@ function Team() {
         </table>
       </div>
       <div className="flex flex-wrap gap-5">
-        <Dialog open={showPlayerDetails} onOpenChange={setShowPlayerDetails}>
-          <DialogContent className="player-details-dialog">
-            <PlayerDetails
-              team={team}
-              showPlayerNumber={showPlayerNumber}
-              maxNumAdvancements={maxNumAdvancements}
-              getPlayerProfile={getPlayerProfile}
-              formatCost={formatCost}
-              getPlayerValue={getPlayerValue}
-              getNumPlayerAdvancements={getNumPlayerAdvancements}
-              setCharAdvancement={setCharAdvancement}
-              setSkillAdvancement={setSkillAdvancement}
-              renderChar={renderChar}
-              setTeamCaptain={setTeamCaptain}
-              setVeteran={setVeteran}
-            />
-          </DialogContent>
-        </Dialog>
         <PlayerTable
           team={team}
           swapPlayerNumber={swapPlayerNumber}
@@ -909,7 +907,7 @@ function Team() {
           getPlayerValue={getPlayerValue}
           setShowPlayerDialog={setShowPlayerDetails}
           setShowPlayerNumber={setShowPlayerNumber}
-          renderChar={renderChar}
+          renderPlayerChar={renderPlayerChar}
         />
       </div>
       <div className="flex flex-wrap gap-5">
@@ -920,6 +918,31 @@ function Team() {
           formatCost={formatCost}
         />
       </div>
+      <Dialog open={showRosterDetails} onOpenChange={setShowRosterDetails}>
+        <DialogContent className="roster-details-dialog">
+          <div className="no-scrollbar max-h-[80vh] overflow-y-auto">
+            <RosterDetails roster={roster} formatCost={formatCost} />
+          </div>
+        </DialogContent>
+      </Dialog>
+      <Dialog open={showPlayerDetails} onOpenChange={setShowPlayerDetails}>
+        <DialogContent className="player-details-dialog">
+          <PlayerDetails
+            team={team}
+            showPlayerNumber={showPlayerNumber}
+            maxNumAdvancements={maxNumAdvancements}
+            getPlayerProfile={getPlayerProfile}
+            formatCost={formatCost}
+            getPlayerValue={getPlayerValue}
+            getNumPlayerAdvancements={getNumPlayerAdvancements}
+            setCharAdvancement={setCharAdvancement}
+            setSkillAdvancement={setSkillAdvancement}
+            renderPlayerChar={renderPlayerChar}
+            setTeamCaptain={setTeamCaptain}
+            setVeteran={setVeteran}
+          />
+        </DialogContent>
+      </Dialog>
       {import.meta.env.DEV && (
         <PDFViewer width="100%" height={800}>
           <TeamDocument

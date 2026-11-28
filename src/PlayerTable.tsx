@@ -11,6 +11,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowReloadVerticalIcon } from "@hugeicons/core-free-icons";
 
 import {
   type Char,
@@ -35,7 +37,7 @@ function PlayerTable({
   getPlayerValue,
   setShowPlayerDialog,
   setShowPlayerNumber,
-  renderChar,
+  renderPlayerChar,
 }: {
   team: TeamState;
   swapPlayerNumber: number;
@@ -48,7 +50,7 @@ function PlayerTable({
   getPlayerValue: (player: Player | null) => number;
   setShowPlayerDialog: (show: boolean) => void;
   setShowPlayerNumber: (playerNumber: number) => void;
-  renderChar: (player: Player, char: Char) => JSX.Element;
+  renderPlayerChar: (player: Player, char: Char) => JSX.Element;
 }) {
   const roster = rosters.find((r) => r.key === team.roster) as Roster;
 
@@ -223,31 +225,31 @@ function PlayerTable({
                 className={"player-char" + (profile ? " cursor-pointer" : "")}
                 onClick={() => profile && showPlayerDetails(playerNumber)}
               >
-                {player && renderChar(player, "ma")}
+                {player && renderPlayerChar(player, "ma")}
               </td>
               <td
                 className={"player-char" + (profile ? " cursor-pointer" : "")}
                 onClick={() => profile && showPlayerDetails(playerNumber)}
               >
-                {player && renderChar(player, "st")}
+                {player && renderPlayerChar(player, "st")}
               </td>
               <td
                 className={"player-char" + (profile ? " cursor-pointer" : "")}
                 onClick={() => profile && showPlayerDetails(playerNumber)}
               >
-                {player && renderChar(player, "ag")}
+                {player && renderPlayerChar(player, "ag")}
               </td>
               <td
                 className={"player-char" + (profile ? " cursor-pointer" : "")}
                 onClick={() => profile && showPlayerDetails(playerNumber)}
               >
-                {player && renderChar(player, "pa")}
+                {player && renderPlayerChar(player, "pa")}
               </td>
               <td
                 className={"player-char" + (profile ? " cursor-pointer" : "")}
                 onClick={() => profile && showPlayerDetails(playerNumber)}
               >
-                {player && renderChar(player, "av")}
+                {player && renderPlayerChar(player, "av")}
               </td>
               <td
                 className={"player-skills" + (profile ? " cursor-pointer" : "")}
@@ -262,7 +264,8 @@ function PlayerTable({
                 }
                 onClick={() => swapPlayer(playerNumber)}
               >
-                &#8597;
+                {/* &#8597; */}
+                <HugeiconsIcon size="13" icon={ArrowReloadVerticalIcon} className="mx-auto" />
               </td>
             </tr>
           );

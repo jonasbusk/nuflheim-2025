@@ -99,6 +99,7 @@ footer {
   tr td:nth-child(1) {
     padding-right: 1rem;
   }
+
   tr td:nth-child(2) {
     width: 12rem;
   }
@@ -143,6 +144,10 @@ footer {
   border: 1px solid var(--border);
   box-shadow: 0 0 10px var(--border);
 }
+
+/* .player-table tr:nth-child(even) {
+  background-color: var(--secondary);
+} */
 
 .player-table th {
   background-color: var(--primary);
@@ -230,14 +235,51 @@ td.player-skills span.skill-special {
   font-style: italic;
 }
 
+.roster-details-dialog {
+  max-width: 800px;
+}
+
+.roster-details-dialog table {
+  width: 100%;
+  /* border: 1px solid var(--border); */
+  margin: 0.5rem 0;
+  text-align: center;
+
+  tr {
+    border: 1px solid var(--border);
+  }
+
+  tr:nth-child(even) {
+    background-color: var(--secondary);
+  }
+
+  th {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    border: 1px solid var(--primary);
+    padding: 0.2rem 0.2rem;
+    font-style: italic;
+  }
+
+  th,
+  td {
+    padding: 0.05rem 0.3rem;
+  }
+
+  div.keywords {
+    font-size: 0.6rem;
+    margin-top: -0.2rem;
+  }
+}
+
 .player-details-dialog {
   max-width: 800px;
-  /* padding-top: 2rem; */
 }
 
 .player-details-dialog table {
   width: 100%;
-  margin-top: 1rem;
+  border: 1px solid var(--border);
+  margin: 0.5rem 0;
   text-align: center;
 
   th {

@@ -484,7 +484,7 @@ export const rosters: Roster[] = [
     favouredOf: [],
     playerProfiles: [
       { key: "a", position: "Gnome Lineman", keywords: [keywords.gnome, keywords.lineman], cost: 40_000, ma: 5, st: 2, ag: 3, pa: 4, av: 7, skills: ["jumpUp", "rightStuff", "stunty", "wrestle"], primary: "A", secondary: "DGS", qty: 16 },
-      { key: "b", position: "Woodland Fox", keywords: [keywords.animal, keywords.runner], cost: 50_000, ma: 7, st: 2, ag: 2, pa: undefined, av: 6, skills: ["dodge", "myBall", "sidestep", "stunty"], primary: "", secondary: "A", qty: 2 },
+      { key: "b", position: "Woodland Fox", keywords: [keywords.animal, keywords.runner], cost: 50_000, ma: 7, st: 2, ag: 2, pa: undefined, av: 6, skills: ["dodge", "myBall", "sidestep", "stunty"], primary: "-", secondary: "A", qty: 2 },
       { key: "c", position: "Gnome Illusionist", keywords: [keywords.gnome, keywords.special], cost: 50_000, ma: 5, st: 2, ag: 3, pa: 3, av: 7, skills: ["jumpUp", "stunty", "trickster", "wrestle"], primary: "AP", secondary: "DG", qty: 2 },
       { key: "d", position: "Gnome Beastmaster", keywords: [keywords.blocker, keywords.gnome], cost: 55_000, ma: 5, st: 2, ag: 3, pa: 4, av: 8, skills: ["guard", "jumpUp", "stunty", "wrestle"], primary: "A", secondary: "DGS", qty: 2 },
       { key: "e", position: "Altern Forest Treeman", keywords: [keywords.bigGuy, keywords.treeman], cost: 120_000, ma: 2, st: 6, ag: 5, pa: 5, av: 11, skills: ["mightyBlow", "standFirm", "strongArm", "takeRoot", "thickSkull", "throwTeamMate", "timmmber"], primary: "S", secondary: "AGP", qty: 2 },
@@ -630,7 +630,7 @@ export const rosters: Roster[] = [
     favouredOf: [favouredOf.khorne],
     playerProfiles: [
       { key: "a", position: "Norse Raider", keywords: [keywords.human, keywords.lineman], cost: 50_000, ma: 6, st: 3, ag: 3, pa: 4, av: 8, skills: ["block", "drunkard", "thickSkull", "unsteady"], primary: "G", secondary: "APS", qty: 16 },
-      { key: "b", position: "Beer Boar", keywords: [keywords.animal, keywords.special], cost: 20_000, ma: 5, st: 1, ag: 3, pa: undefined, av: 6, skills: ["dodge", "noBall", "pickMeUp", "stunty", "titchy"], primary: "", secondary: "A", qty: 2 },
+      { key: "b", position: "Beer Boar", keywords: [keywords.animal, keywords.special], cost: 20_000, ma: 5, st: 1, ag: 3, pa: undefined, av: 6, skills: ["dodge", "noBall", "pickMeUp", "stunty", "titchy"], primary: "-", secondary: "A", qty: 2 },
       { key: "c", position: "Norse Berserker", keywords: [keywords.blitzer, keywords.human], cost: 90_000, ma: 6, st: 3, ag: 3, pa: 5, av: 8, skills: ["block", "frenzy", "jumpUp"], primary: "GS", secondary: "AP", qty: 2 },
       { key: "d", position: "Valkyrie", keywords: [keywords.catcher, keywords.human, keywords.thrower], cost: 95_000, ma: 7, st: 3, ag: 3, pa: 3, av: 8, skills: ["catch", "dauntless", "pass", "stripBall"], primary: "AGP", secondary: "S", qty: 2 },
       { key: "e", position: "Ulfwerener", keywords: [keywords.blocker, keywords.human], cost: 105_000, ma: 6, st: 4, ag: 4, pa: 6, av: 9, skills: ["frenzy", "unsteady"], primary: "GS", secondary: "A", qty: 2 },
@@ -819,7 +819,7 @@ export const rosters: Roster[] = [
       { key: "a", position: "Thrall Lineman", keywords: [keywords.human, keywords.lineman, keywords.thrall], cost: 40_000, ma: 6, st: 3, ag: 3, pa: 4, av: 8, skills: [], primary: "G", secondary: "AS", qty: 16 },
       { key: "b", position: "Vampire Runner", keywords: [keywords.runner, keywords.undead, keywords.vampire], cost: 100_000, ma: 8, st: 3, ag: 2, pa: 3, av: 8, skills: ["bloodlust2", "hypnoticGaze", "regeneration"], primary: "AG", secondary: "PS", qty: 2 },
       { key: "c", position: "Vampire Thrower", keywords: [keywords.thrower, keywords.undead, keywords.vampire], cost: 110_000, ma: 6, st: 4, ag: 2, pa: 2, av: 9, skills: ["bloodlust2", "hypnoticGaze", "pass", "regeneration"], primary: "AGP", secondary: "S", qty: 2 },
-      { key: "d", position: "Vampire Blitzer", keywords: [keywords.blitzer, keywords.undead, keywords.vampire], cost: 110_000, ma: 6, st: 4, ag: 2, pa: 4, av: 9, skills: ["bloodlust3", "hypnoticGaze", "juggernaut", "regeneration"], primary: "AGS", secondary: "", qty: 2 },
+      { key: "d", position: "Vampire Blitzer", keywords: [keywords.blitzer, keywords.undead, keywords.vampire], cost: 110_000, ma: 6, st: 4, ag: 2, pa: 4, av: 9, skills: ["bloodlust3", "hypnoticGaze", "juggernaut", "regeneration"], primary: "AGS", secondary: "-", qty: 2 },
       { key: "e", position: "Vargheist", keywords: [keywords.bigGuy, keywords.undead, keywords.vampire], cost: 150_000, ma: 5, st: 5, ag: 4, pa: 6, av: 10, skills: ["bloodlust3", "claws", "frenzy", "loner4", "regeneration"], primary: "S", secondary: "AG", qty: 1 },
     ],
     costOfReRolls: 60_000,

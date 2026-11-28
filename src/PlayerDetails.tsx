@@ -1,6 +1,7 @@
 import { type JSX } from "react";
 
-import { Field, FieldLabel } from "@/components/ui/field";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
 
 import {
@@ -26,7 +27,7 @@ function PlayerDetails({
   getNumPlayerAdvancements,
   setCharAdvancement,
   setSkillAdvancement,
-  renderChar,
+  renderPlayerChar,
   setTeamCaptain,
   setVeteran,
 }: {
@@ -39,7 +40,7 @@ function PlayerDetails({
   getNumPlayerAdvancements: (player: Player) => number;
   setCharAdvancement: (playerNumber: number, char: Char) => void;
   setSkillAdvancement: (playerNumber: number, skill: keyof typeof skills, category: string) => void;
-  renderChar: (player: Player, char: Char) => JSX.Element;
+  renderPlayerChar: (player: Player, char: Char) => JSX.Element;
   setTeamCaptain: (playerNumber: number) => void;
   setVeteran: (playerNumber: number) => void;
 }) {
@@ -80,35 +81,8 @@ function PlayerDetails({
 
   return (
     <div id="player-details">
-      <span className="font-bold">Player {playerNumber} details</span>
-      {roster.specialRules.includes(specialRules.teamCaptain) &&
-        !profile?.keywords.includes(keywords.bigGuy) &&
-        !isStarPlayer && (
-          <Field orientation="horizontal" className="w-30">
-            <FieldLabel className="text-md">Team Captain:</FieldLabel>
-            <Switch
-              id="team-captain"
-              checked={player?.captain}
-              onCheckedChange={(checked) =>
-                checked ? setTeamCaptain(playerNumber) : setTeamCaptain(0)
-              }
-            />
-          </Field>
-        )}
-      {team.variant === "sevens" &&
-        profile?.keywords.includes(keywords.lineman) &&
-        !isStarPlayer && (
-          <Field orientation="horizontal" className="w-30">
-            <FieldLabel className="text-md">Veteran:</FieldLabel>
-            <Switch
-              id="veteran"
-              checked={player?.veteran}
-              onCheckedChange={(checked) =>
-                checked ? setVeteran(playerNumber) : setVeteran(0)
-              }
-            />
-          </Field>
-        )}
+      <p className="text-lg font-bold">Player {playerNumber} details</p>
+      <Separator />
       <table>
         <thead>
           <tr>
@@ -158,31 +132,31 @@ function PlayerDetails({
               className={isStarPlayer ? "" : "cursor-pointer"}
               onClick={() => !isStarPlayer && setCharAdvancement(playerNumber, "ma")}
             >
-              {player && renderChar(player, "ma")}
+              {player && renderPlayerChar(player, "ma")}
             </td>
             <td
               className={isStarPlayer ? "" : "cursor-pointer"}
               onClick={() => !isStarPlayer && setCharAdvancement(playerNumber, "st")}
             >
-              {player && renderChar(player, "st")}
+              {player && renderPlayerChar(player, "st")}
             </td>
             <td
               className={isStarPlayer ? "" : "cursor-pointer"}
               onClick={() => !isStarPlayer && setCharAdvancement(playerNumber, "ag")}
             >
-              {player && renderChar(player, "ag")}
+              {player && renderPlayerChar(player, "ag")}
             </td>
             <td
               className={isStarPlayer ? "" : "cursor-pointer"}
               onClick={() => !isStarPlayer && setCharAdvancement(playerNumber, "pa")}
             >
-              {player && renderChar(player, "pa")}
+              {player && renderPlayerChar(player, "pa")}
             </td>
             <td
               className={isStarPlayer ? "" : "cursor-pointer"}
               onClick={() => !isStarPlayer && setCharAdvancement(playerNumber, "av")}
             >
-              {player && renderChar(player, "av")}
+              {player && renderPlayerChar(player, "av")}
             </td>
             <td>{profile?.primary || "-"}</td>
             <td>{profile?.secondary || "-"}</td>
@@ -305,6 +279,34 @@ function PlayerDetails({
           </tr>
         </tbody>
       </table>
+      <FieldGroup className="grid grid-cols-5">
+        {roster.specialRules.includes(specialRules.teamCaptain) &&
+          !profile?.keywords.includes(keywords.bigGuy) &&
+          !isStarPlayer && (
+            <Field orientation="horizontal" className="w-30">
+              <FieldLabel className="text-md">Team Captain:</FieldLabel>
+              <Switch
+                id="team-captain"
+                checked={player?.captain}
+                onCheckedChange={(checked) =>
+                  checked ? setTeamCaptain(playerNumber) : setTeamCaptain(0)
+                }
+              />
+            </Field>
+          )}
+        {team.variant === "sevens" &&
+          profile?.keywords.includes(keywords.lineman) &&
+          !isStarPlayer && (
+            <Field orientation="horizontal" className="w-30">
+              <FieldLabel className="text-md">Veteran:</FieldLabel>
+              <Switch
+                id="veteran"
+                checked={player?.veteran}
+                onCheckedChange={(checked) => (checked ? setVeteran(playerNumber) : setVeteran(0))}
+              />
+            </Field>
+          )}
+      </FieldGroup>
     </div>
   );
 }
