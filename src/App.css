@@ -46,7 +46,7 @@ main {
   margin: 0 auto;
   flex: 1;
   padding: 1rem;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
 }
 
 footer {
@@ -80,13 +80,22 @@ footer {
 #team-table-1,
 #team-table-2,
 #team-table-3 {
+  font-size: 0.8rem;
+
   tr {
     height: 2rem;
   }
+
+  input {
+    font-size: 0.8rem;
+  }
+
+  button {
+    font-size: 0.8rem;
+  }
 }
 
-#team-table-1,
-#team-table-3 {
+#team-table-1 {
   tr td:nth-child(1) {
     padding-right: 1rem;
   }
@@ -103,23 +112,33 @@ footer {
     width: 3rem;
   }
   tr td:nth-child(3) {
-    text-align: center;
-    width: 1.5rem;
+    text-align: right;
+    width: 1rem;
   }
   tr td:nth-child(4) {
     text-align: right;
-    width: 5rem;
+    width: 6rem;
+    padding-right: 1rem;
   }
   tr td:nth-child(5) {
-    text-align: right;
     width: 6rem;
+  }
+}
+
+#team-table-3 {
+  tr td:nth-child(1) {
+    width: 8rem;
+    padding-right: 1rem;
+  }
+  tr td:nth-child(2) {
+    width: 7rem;
   }
 }
 
 .player-table {
   border-collapse: collapse;
   line-height: normal;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   width: 100%;
   border: 1px solid var(--border);
   box-shadow: 0 0 10px var(--border);
@@ -276,7 +295,7 @@ span.char-improved::before {
   left: 50%;
   top: -0.4em;
   transform: translateX(-50%);
-  font-size: 1.0em;
+  font-size: 1em;
   line-height: 1;
 }
 

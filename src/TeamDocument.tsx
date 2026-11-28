@@ -156,6 +156,30 @@ const styles = StyleSheet.create({
   },
 });
 
+/** Replace regular spaces with non-breaking spaces. */
+function noWrap(text: string): string {
+  return text.replace(/ /g, "\u00A0");
+}
+
+/** Disable hyphenation so words are never split across lines. */
+function noHyphenation(word: string): string[] {
+  return [word];
+}
+
+function renderSpecialRules(roster: Roster, team: TeamState): string {
+  // Create a copy of the roster specia rules
+  let specialRules = [...roster.specialRules];
+  // Add the favoured of rule if present
+  if (team.favouredOf) {
+    specialRules = [...specialRules, "Favoured of " + roster.favouredOf[team.favouredOf - 1]];
+  }
+  if (specialRules.length > 0) {
+    return specialRules.map(noWrap).join(", ");
+  } else {
+    return "None";
+  }
+}
+
 function renderPosition(profile: PlayerProfile | null): string {
   // TODO: Render keywords
   return profile?.position || "";
@@ -177,16 +201,6 @@ function renderChar(player: Player, profile: PlayerProfile, char: Char): string 
     return profile.av + (player.av || 0) + "+" + ticks;
   }
   return "";
-}
-
-/** Replace regular spaces with non-breaking spaces. */
-function noWrap(text: string): string {
-  return text.replace(/ /g, "\u00A0");
-}
-
-/** Disable hyphenation so words are never split across lines. */
-function noHyphenation(word: string): string[] {
-  return [word];
 }
 
 function renderKeywords(profile: PlayerProfile): React.ReactNode {
@@ -231,7 +245,7 @@ function renderInducements(
             {availableInducements.map((i) => {
               if (i.key in team.inducements) {
                 return (
-                  <View style={styles.tableBody}>
+                  <View style={styles.tableBody} key={i.key}>
                     <View style={[styles.tableRow, styles.borderBottomLight]}>
                       <Text style={[styles.tableData, styles.inducement1]}>
                         {inducements[i.key]}
@@ -269,6 +283,9 @@ function TeamDocument({
   costOfDedicatedFans,
   costOfApothecary,
   treasury,
+  playerValueTotal,
+  sidelineStaffValue,
+  inducementsValue,
   teamValue,
   availableInducements,
   getPlayerProfile,
@@ -282,6 +299,9 @@ function TeamDocument({
   costOfDedicatedFans: number;
   costOfApothecary: number;
   treasury: number;
+  playerValueTotal: number;
+  sidelineStaffValue: number;
+  inducementsValue: number;
   teamValue: number;
   availableInducements: AvailableInducement[];
   getPlayerProfile: (player: Player | null) => PlayerProfile | null;
@@ -318,9 +338,12 @@ function TeamDocument({
                     </Text>
                   </View>
                   <View style={[styles.tableRow, styles.borderBottomLight]}>
-                    <Text style={[styles.tableData, styles.tt1c1]}>Favoured of:</Text>
-                    <Text style={[styles.tableData, styles.tt1c2]}>
-                      {team.favouredOf ? roster.favouredOf[team.favouredOf - 1] : ""}
+                    <Text style={[styles.tableData, styles.tt1c1]}>Special rules:</Text>
+                    <Text
+                      style={[styles.tableData, styles.tt1c2]}
+                      hyphenationCallback={noHyphenation}
+                    >
+                      {renderSpecialRules(roster, team)}
                     </Text>
                   </View>
                 </View>
@@ -395,26 +418,26 @@ function TeamDocument({
                     <Text style={[styles.tableData, styles.tt3c2]}>{formatCost(treasury)}</Text>
                   </View>
                   <View style={[styles.tableRow, styles.borderBottomLight]}>
+                    <Text style={[styles.tableData, styles.tt3c1]}>Players:</Text>
+                    <Text style={[styles.tableData, styles.tt3c2]}>
+                      {formatCost(playerValueTotal)}
+                    </Text>
+                  </View>
+                  <View style={[styles.tableRow, styles.borderBottomLight]}>
+                    <Text style={[styles.tableData, styles.tt3c1]}>Sideline Staff:</Text>
+                    <Text style={[styles.tableData, styles.tt3c2]}>
+                      {formatCost(sidelineStaffValue)}
+                    </Text>
+                  </View>
+                  <View style={[styles.tableRow, styles.borderBottomLight]}>
+                    <Text style={[styles.tableData, styles.tt3c1]}>Inducements:</Text>
+                    <Text style={[styles.tableData, styles.tt3c2]}>
+                      {formatCost(inducementsValue)}
+                    </Text>
+                  </View>
+                  <View style={[styles.tableRow, styles.borderBottomLight]}>
                     <Text style={[styles.tableData, styles.tt3c1]}>Team Value:</Text>
                     <Text style={[styles.tableData, styles.tt3c2]}>{formatCost(teamValue)}</Text>
-                  </View>
-                  <View style={[styles.tableRow, styles.borderBottomLight]}>
-                    <Text style={[styles.tableData, styles.tt3c1]}>Special rules:</Text>
-                    <Text style={[styles.tableData, styles.tt3c2]}>
-                      {roster.specialRules.length > 0 ? roster.specialRules[0] : ""}
-                    </Text>
-                  </View>
-                  <View style={[styles.tableRow, styles.borderBottomLight]}>
-                    <Text style={[styles.tableData, styles.tt3c1]}> </Text>
-                    <Text style={[styles.tableData, styles.tt3c2]}>
-                      {roster.specialRules.length > 1 ? roster.specialRules[1] : ""}
-                    </Text>
-                  </View>
-                  <View style={[styles.tableRow, styles.borderBottomLight]}>
-                    <Text style={[styles.tableData, styles.tt3c1]}> </Text>
-                    <Text style={[styles.tableData, styles.tt3c2]}>
-                      {roster.specialRules.length > 2 ? roster.specialRules[2] : ""}
-                    </Text>
                   </View>
                 </View>
               </View>

@@ -11,6 +11,9 @@ export async function downloadPDF(
   costOfDedicatedFans: number,
   costOfApothecary: number,
   treasury: number,
+  playerValueTotal: number,
+  sidelineStaffValue: number,
+  inducementsValue: number,
   teamValue: number,
   availableInducements: AvailableInducement[],
   getPlayerProfile: (player: Player | null) => PlayerProfile | null,
@@ -26,6 +29,9 @@ export async function downloadPDF(
       costOfDedicatedFans={costOfDedicatedFans}
       costOfApothecary={costOfApothecary}
       treasury={treasury}
+      playerValueTotal={playerValueTotal}
+      sidelineStaffValue={sidelineStaffValue}
+      inducementsValue={inducementsValue}
       teamValue={teamValue}
       availableInducements={availableInducements}
       getPlayerProfile={getPlayerProfile}

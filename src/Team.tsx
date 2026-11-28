@@ -271,18 +271,35 @@ function Team() {
     return value;
   }
 
+  /** Get the total value of all players. */
+  function getPlayerValueTotal(): number {
+    return team.players.reduce((sum, player) => sum + getPlayerValue(player), 0);
+  }
+
+  /** Get the total value of all sideline staff. */
+  function getSidelineStaffValue(): number {
+    let value = 0;
+    value += team.reRolls * costOfReRolls;
+    value += team.assistantCoaches * costOfAssistantCoaches;
+    value += team.cheerleaders * costOfCheerleaders;
+    // Note: Dedicated fans do not add to team value
+    value += team.apothecary * costOfApothecary;
+    return value;
+  }
+
+  /** Get the total value of all inducements. */
+  function getInducementsValue(): number {
+    return availableInducements.reduce((sum, inducement) => {
+      return sum + (team.inducements[inducement.key] || 0) * inducement.cost;
+    }, 0);
+  }
+
   /** Get the total team value. */
   function getTeamValue(): number {
     let teamValue = 0;
-    teamValue += team.players.reduce((sum, player) => sum + getPlayerValue(player), 0);
-    teamValue += team.reRolls * costOfReRolls;
-    teamValue += team.assistantCoaches * costOfAssistantCoaches;
-    teamValue += team.cheerleaders * costOfCheerleaders;
-    // Note: Dedicated fans do not add to team value
-    teamValue += team.apothecary * costOfApothecary;
-    teamValue += availableInducements.reduce((sum, inducement) => {
-      return sum + (team.inducements[inducement.key] || 0) * inducement.cost;
-    }, 0);
+    teamValue += getPlayerValueTotal();
+    teamValue += getSidelineStaffValue();
+    teamValue += getInducementsValue();
     return teamValue;
   }
 
@@ -473,6 +490,9 @@ function Team() {
               costOfDedicatedFans,
               costOfApothecary,
               getTreasury(),
+              getPlayerValueTotal(),
+              getSidelineStaffValue(),
+              getInducementsValue(),
               getTeamValue(),
               availableInducements,
               getPlayerProfile,
@@ -620,7 +640,14 @@ function Team() {
               </td>
               <td>x</td>
               <td className="text-right">{formatCost(costOfReRolls)}</td>
-              <td className="text-right">{formatCost(costOfReRolls * team.reRolls)}</td>
+              <td className="text-right">
+                <Input
+                  type="text"
+                  className="text-right"
+                  value={formatCost(costOfReRolls * team.reRolls)}
+                  readOnly
+                />
+              </td>
             </tr>
             <tr>
               <td>Assistant Coaches:</td>
@@ -642,7 +669,12 @@ function Team() {
               <td>x</td>
               <td className="text-right">{formatCost(costOfAssistantCoaches)}</td>
               <td className="text-right">
-                {formatCost(costOfAssistantCoaches * team.assistantCoaches)}
+                <Input
+                  type="text"
+                  className="text-right"
+                  value={formatCost(costOfAssistantCoaches * team.assistantCoaches)}
+                  readOnly
+                />
               </td>
             </tr>
             <tr>
@@ -664,7 +696,14 @@ function Team() {
               </td>
               <td>x</td>
               <td className="text-right">{formatCost(costOfCheerleaders)}</td>
-              <td className="text-right">{formatCost(costOfCheerleaders * team.cheerleaders)}</td>
+              <td className="text-right">
+                <Input
+                  type="text"
+                  className="text-right"
+                  value={formatCost(costOfCheerleaders * team.cheerleaders)}
+                  readOnly
+                />
+              </td>
             </tr>
             <tr>
               <td>Dedicated Fans:</td>
@@ -685,7 +724,14 @@ function Team() {
               </td>
               <td>x</td>
               <td className="text-right">{formatCost(costOfDedicatedFans)}</td>
-              <td className="text-right">{formatCost(costOfDedicatedFans * team.dedicatedFans)}</td>
+              <td className="text-right">
+                <Input
+                  type="text"
+                  className="text-right"
+                  value={formatCost(costOfDedicatedFans * team.dedicatedFans)}
+                  readOnly
+                />
+              </td>
             </tr>
             <tr>
               <td>Apothecary:</td>
@@ -707,14 +753,21 @@ function Team() {
               </td>
               <td>x</td>
               <td className="text-right">{formatCost(costOfApothecary)}</td>
-              <td className="text-right">{formatCost(costOfApothecary * team.apothecary)}</td>
+              <td className="text-right">
+                <Input
+                  type="text"
+                  className="text-right"
+                  value={formatCost(costOfApothecary * team.apothecary)}
+                  readOnly
+                />
+              </td>
             </tr>
           </tbody>
         </table>
         <table id="team-table-3">
           <tbody>
             <tr>
-              <td>Treasury:</td>
+              <td title="Current unspent treasury">Treasury:</td>
               <td>
                 <Input
                   type="text"
@@ -725,7 +778,40 @@ function Team() {
               </td>
             </tr>
             <tr>
-              <td>Team Value:</td>
+              <td title="Current value of all players">Players:</td>
+              <td>
+                <Input
+                  type="text"
+                  className="text-right"
+                  value={formatCost(getPlayerValueTotal())}
+                  readOnly
+                />
+              </td>
+            </tr>
+            <tr>
+              <td title="Current value of all sideline staff">Sideline Staff:</td>
+              <td>
+                <Input
+                  type="text"
+                  className="text-right"
+                  value={formatCost(getSidelineStaffValue())}
+                  readOnly
+                />
+              </td>
+            </tr>
+            <tr>
+              <td title="Current value of all inducements">Inducements:</td>
+              <td>
+                <Input
+                  type="text"
+                  className="text-right"
+                  value={formatCost(getInducementsValue())}
+                  readOnly
+                />
+              </td>
+            </tr>
+            <tr>
+              <td title="Current value of the team">Team Value:</td>
               <td>
                 <Input
                   type="text"
@@ -734,15 +820,6 @@ function Team() {
                   readOnly
                 />
               </td>
-            </tr>
-            <tr>
-              <td colSpan={2}>&nbsp;</td>
-            </tr>
-            <tr>
-              <td colSpan={2}>&nbsp;</td>
-            </tr>
-            <tr>
-              <td colSpan={2}>&nbsp;</td>
             </tr>
           </tbody>
         </table>
@@ -798,6 +875,9 @@ function Team() {
             costOfDedicatedFans={costOfDedicatedFans}
             costOfApothecary={costOfApothecary}
             treasury={getTreasury()}
+            playerValueTotal={getPlayerValueTotal()}
+            sidelineStaffValue={getSidelineStaffValue()}
+            inducementsValue={getInducementsValue()}
             teamValue={getTeamValue()}
             availableInducements={availableInducements}
             getPlayerProfile={getPlayerProfile}

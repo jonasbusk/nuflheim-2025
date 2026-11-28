@@ -12,7 +12,14 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-import { type Char, type Player, type PlayerProfile, type Roster, skills, STAR_PLAYER } from "./data";
+import {
+  type Char,
+  type Player,
+  type PlayerProfile,
+  type Roster,
+  skills,
+  STAR_PLAYER,
+} from "./data";
 
 function PlayerTable({
   roster,
@@ -78,7 +85,7 @@ function PlayerTable({
       result.push(
         <span key="s" className="skill-special">
           {profile.specialRule}
-        </span>
+        </span>,
       );
     }
     return <>{result.flatMap((s, i) => (i > 0 ? [", ", s] : [s]))}</>;
@@ -93,7 +100,7 @@ function PlayerTable({
     <table className="player-table">
       <thead>
         <tr>
-          <th></th>
+          <th title="Player number"></th>
           <th className="text-left" title="Player name">
             Name
           </th>
