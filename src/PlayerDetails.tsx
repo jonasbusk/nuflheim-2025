@@ -1,9 +1,23 @@
 import { type JSX } from "react";
 
-import { type Char, type Player, type PlayerProfile, skills, STAR_PLAYER } from "./data";
+import { Field, FieldLabel } from "@/components/ui/field";
+import { Switch } from "@/components/ui/switch";
+
+import {
+  type Char,
+  type Player,
+  type PlayerProfile,
+  type Roster,
+  type TeamState,
+  keywords,
+  rosters,
+  skills,
+  specialRules,
+  STAR_PLAYER,
+} from "./data";
 
 function PlayerDetails({
-  players,
+  team,
   showPlayerNumber: playerNumber,
   maxNumAdvancements,
   getPlayerProfile,
@@ -13,8 +27,10 @@ function PlayerDetails({
   setCharAdvancement,
   setSkillAdvancement,
   renderChar,
+  setTeamCaptain,
+  setVeteran,
 }: {
-  players: (Player | null)[];
+  team: TeamState;
   showPlayerNumber: number;
   maxNumAdvancements: number;
   getPlayerProfile: (player: Player | null) => PlayerProfile | null;
@@ -24,8 +40,11 @@ function PlayerDetails({
   setCharAdvancement: (playerNumber: number, char: Char) => void;
   setSkillAdvancement: (playerNumber: number, skill: keyof typeof skills, category: string) => void;
   renderChar: (player: Player, char: Char) => JSX.Element;
+  setTeamCaptain: (playerNumber: number) => void;
+  setVeteran: (playerNumber: number) => void;
 }) {
-  const player = players[playerNumber - 1];
+  const roster = rosters.find((r) => r.key === team.roster) as Roster;
+  const player = team.players[playerNumber - 1];
   const profile = getPlayerProfile(player);
   const isStarPlayer = profile?.position === STAR_PLAYER;
 
@@ -62,6 +81,34 @@ function PlayerDetails({
   return (
     <div id="player-details">
       <span className="font-bold">Player {playerNumber} details</span>
+      {roster.specialRules.includes(specialRules.teamCaptain) &&
+        !profile?.keywords.includes(keywords.bigGuy) &&
+        !isStarPlayer && (
+          <Field orientation="horizontal" className="w-30">
+            <FieldLabel className="text-md">Team Captain:</FieldLabel>
+            <Switch
+              id="team-captain"
+              checked={player?.captain}
+              onCheckedChange={(checked) =>
+                checked ? setTeamCaptain(playerNumber) : setTeamCaptain(0)
+              }
+            />
+          </Field>
+        )}
+      {team.variant === "sevens" &&
+        profile?.keywords.includes(keywords.lineman) &&
+        !isStarPlayer && (
+          <Field orientation="horizontal" className="w-30">
+            <FieldLabel className="text-md">Veteran:</FieldLabel>
+            <Switch
+              id="veteran"
+              checked={player?.veteran}
+              onCheckedChange={(checked) =>
+                checked ? setVeteran(playerNumber) : setVeteran(0)
+              }
+            />
+          </Field>
+        )}
       <table>
         <thead>
           <tr>

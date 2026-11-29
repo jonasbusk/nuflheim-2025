@@ -1,4 +1,5 @@
 import { Document, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
+import { Fragment } from "react";
 
 import {
   type AvailableInducement,
@@ -190,7 +191,7 @@ function renderChar(player: Player, profile: PlayerProfile, char: Char): string 
   ticks = player[char] === 1 ? "'" : ticks;
   ticks = player[char] === 2 ? '"' : ticks;
   if (char === "ma") {
-    return profile.ma + (player.ma || 0) + ticks;
+    return profile.ma + (player.ma || 0) - (player.veteran ? 1 : 0) + ticks;
   } else if (char === "st") {
     return profile.st + (player.st || 0) + ticks;
   } else if (char === "ag") {
@@ -220,16 +221,40 @@ function renderSkills(player: Player, profile: PlayerProfile): React.ReactNode {
     ...(player.ss?.map((s) => skills[s] + '"') || []),
   ];
   const skills_string = skills_list.map(noWrap).join(", ");
-  // Add special rule (italic) to the list if present
-  if (profile?.specialRule) {
+  // Collect entries to be rendered in italics after the regular skills
+  const italics: string[] = [];
+  if (player.captain) {
+    // Add Pro skill if the player doesn't already have it
+    if (
+      !profile.skills.includes("pro") &&
+      !player.ps?.includes("pro") &&
+      !player.ss?.includes("pro")
+    ) {
+      italics.push(skills["pro"]);
+    }
+    italics.push("Team Captain");
+  }
+  if (player.veteran) {
+    italics.push("Veteran");
+  }
+  if (profile.specialRule) {
+    italics.push(profile.specialRule);
+  }
+  if (italics.length > 0) {
     return (
       <>
         {skills_string ? skills_string + ", " : ""}
-        <Text style={styles.italic}>{noWrap(profile.specialRule)}</Text>
+        {italics.map((entry, i) => (
+          <Fragment key={entry}>
+            {i > 0 && ", "}
+            <Text style={styles.italic}>{noWrap(entry)}</Text>
+          </Fragment>
+        ))}
       </>
     );
+  } else {
+    return skills_string;
   }
-  return skills_string;
 }
 
 function renderInducements(

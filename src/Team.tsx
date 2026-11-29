@@ -34,9 +34,11 @@ import {
   type Roster,
   type Char,
   ANY_TEAM,
+  keywords,
   variants,
   rosters,
   skills,
+  specialRules,
   eliteSkills,
   starPlayers,
   getAvailableInducements,
@@ -125,10 +127,14 @@ function Team() {
   function setVariant(variant: keyof typeof variants): void {
     if (variant !== team.variant) {
       const budget = variant === "sevens" ? 600_000 : 1_000_000;
+      const players = team.players.map((player) => {
+        return player ? { ...player, veteran: undefined } : null;  // Clear veteran property
+      });
       setTeam({
         ...team,
         variant: variant,
         budget: budget,
+        players: players,
         reRolls: 0,
         assistantCoaches: 0,
         cheerleaders: 0,
@@ -412,7 +418,11 @@ function Team() {
       className = "char-improved char-improved-twice";
     }
     if (profile && char === "ma") {
-      return <span className={className}>{profile.ma + (player.ma || 0)}</span>;
+      return (
+        <span className={className}>
+          {profile.ma + (player.ma || 0) - (player.veteran ? 1 : 0)}
+        </span>
+      );
     } else if (profile && char === "st") {
       return <span className={className}>{profile.st + (player.st || 0)}</span>;
     } else if (profile && char === "ag") {
@@ -425,6 +435,50 @@ function Team() {
       return <span className={className}>{profile.av + (player.av || 0) + "+"}</span>;
     }
     return <span></span>;
+  }
+
+  /** Set the team captain if the team has the team captain special rule. */
+  function setTeamCaptain(playerNumber: number): void {
+    const players = team.players.map((player, index) => {
+      const profile = getPlayerProfile(player);
+      const isStarPlayer = profile?.position === STAR_PLAYER;
+      if (
+        player &&
+        profile &&
+        playerNumber === index + 1 &&
+        roster.specialRules.includes(specialRules.teamCaptain) &&
+        !profile.keywords.includes(keywords.bigGuy) &&
+        !isStarPlayer
+      ) {
+        return { ...player, captain: true }; // Set the captain property
+      } else if (player) {
+        return { ...player, captain: undefined }; // Clear the captain property
+      }
+      return null;
+    });
+    setTeam({ ...team, players });
+  }
+
+  /** Set the veteran player if variant is sevens. */
+  function setVeteran(playerNumber: number): void {
+    const players = team.players.map((player, index) => {
+      const profile = getPlayerProfile(player);
+      const isStarPlayer = profile?.position === STAR_PLAYER;
+      if (
+        player &&
+        profile &&
+        playerNumber === index + 1 &&
+        team.variant === "sevens" &&
+        profile.keywords.includes(keywords.lineman) &&
+        !isStarPlayer
+      ) {
+        return { ...player, veteran: true }; // Set the veteran property
+      } else if (player) {
+        return { ...player, veteran: undefined }; // Clear the veteran property
+      }
+      return null;
+    });
+    setTeam({ ...team, players });
   }
 
   return (
@@ -828,7 +882,7 @@ function Team() {
         <Dialog open={showPlayerDetails} onOpenChange={setShowPlayerDetails}>
           <DialogContent className="player-details-dialog">
             <PlayerDetails
-              players={team.players}
+              team={team}
               showPlayerNumber={showPlayerNumber}
               maxNumAdvancements={maxNumAdvancements}
               getPlayerProfile={getPlayerProfile}
@@ -838,12 +892,13 @@ function Team() {
               setCharAdvancement={setCharAdvancement}
               setSkillAdvancement={setSkillAdvancement}
               renderChar={renderChar}
+              setTeamCaptain={setTeamCaptain}
+              setVeteran={setVeteran}
             />
           </DialogContent>
         </Dialog>
         <PlayerTable
-          roster={roster}
-          players={team.players}
+          team={team}
           swapPlayerNumber={swapPlayerNumber}
           availableStarPlayers={availableStarPlayers}
           getPlayerProfile={getPlayerProfile}

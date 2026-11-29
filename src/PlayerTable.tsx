@@ -17,13 +17,14 @@ import {
   type Player,
   type PlayerProfile,
   type Roster,
+  type TeamState,
+  rosters,
   skills,
   STAR_PLAYER,
 } from "./data";
 
 function PlayerTable({
-  roster,
-  players,
+  team,
   swapPlayerNumber,
   availableStarPlayers,
   getPlayerProfile,
@@ -36,8 +37,7 @@ function PlayerTable({
   setShowPlayerNumber,
   renderChar,
 }: {
-  roster: Roster;
-  players: (Player | null)[];
+  team: TeamState;
   swapPlayerNumber: number;
   availableStarPlayers: PlayerProfile[];
   getPlayerProfile: (player: Player | null) => PlayerProfile | null;
@@ -50,6 +50,8 @@ function PlayerTable({
   setShowPlayerNumber: (playerNumber: number) => void;
   renderChar: (player: Player, char: Char) => JSX.Element;
 }) {
+  const roster = rosters.find((r) => r.key === team.roster) as Roster;
+
   /** Render the skills and traits of a player as a formatted list of elements. */
   function renderPlayerSkills(player: Player | null): JSX.Element {
     const profile = getPlayerProfile(player);
@@ -78,6 +80,35 @@ function PlayerTable({
             {skills[s]}"
           </span>
         )),
+      );
+    }
+    // Add team captain if present
+    if (player?.captain) {
+      if (
+        player &&
+        !profile?.skills.includes("pro") &&
+        !player.ps?.includes("pro") &&
+        !player.ss?.includes("pro")
+      ) {
+        // Add Pro skill if the player doesn't already have it
+        result.push(
+          <span key="captain-pro" className="skill-special">
+            {skills["pro"]}
+          </span>,
+        );
+      }
+      result.push(
+        <span key="captain" className="skill-special">
+          Team Captain
+        </span>,
+      );
+    }
+    // Add veteran if present
+    if (player?.veteran) {
+      result.push(
+        <span key="veteran" className="skill-special">
+          Veteran
+        </span>,
       );
     }
     // Add special rule to the list if present
@@ -132,7 +163,7 @@ function PlayerTable({
         </tr>
       </thead>
       <tbody>
-        {players.map((player: Player | null, i: number) => {
+        {team.players.map((player: Player | null, i: number) => {
           const playerNumber = i + 1;
           const profile = getPlayerProfile(player);
           return (

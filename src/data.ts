@@ -45,6 +45,10 @@ export interface Player {
   ps?: (keyof typeof skills)[];
   /** Secondary skill advancements. */
   ss?: (keyof typeof skills)[];
+  /** Player is the team captain. */
+  captain?: boolean;
+  /** Player is a veteran. */
+  veteran?: boolean;
 }
 
 /** Keys of the player characteristic improvement modifiers. */
@@ -116,7 +120,7 @@ export const variants = {
 };
 
 /** Player keywords. */
-const keywords = {
+export const keywords = {
   animal: "Animal",
   beastman: "Beastman",
   bigGuy: "Big Guy",
@@ -303,7 +307,7 @@ const leagues = {
 };
 
 /** Roster special rules. */
-const specialRules = {
+export const specialRules = {
   brawlinBrutes: "Brawlin' Brutes",
   briberyAndCorruption: "Bribery and Corruption",
   lowCostLinemen: "Low Cost Linemen",
