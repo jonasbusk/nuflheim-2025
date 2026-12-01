@@ -1,6 +1,7 @@
 import { useState, type JSX } from "react";
 
 import { Button } from "@/components/ui/button";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import {
   Combobox,
   ComboboxCollection,
@@ -27,7 +28,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ViewIcon } from "@hugeicons/core-free-icons";
+import { ArrowDown01Icon, Pdf01Icon, ViewIcon } from "@hugeicons/core-free-icons";
 
 import {
   type TeamState,
@@ -490,84 +491,74 @@ function Team() {
 
   return (
     <div className="team flex flex-col gap-5">
-      <Separator />
-      <div className="flex flex-wrap gap-5">
-        <FieldLabel className="text-md font-bold">Settings:</FieldLabel>
-        <FieldGroup className="grid max-w-xl grid-cols-3">
-          <Field orientation="horizontal">
-            <FieldLabel className="text-md">Variant:</FieldLabel>
-            <Select
-              items={Object.entries(variants).map(([key, label]) => ({ label, value: key }))}
-              value={team.variant}
-              onValueChange={(value) => value && setVariant(value)}
-            >
-              <SelectTrigger className="w-32">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectGroup>
-                  <SelectLabel>Variants</SelectLabel>
-                  {Object.entries(variants).map(([key, label]) => (
-                    <SelectItem key={key} value={key}>
-                      {label}
-                    </SelectItem>
-                  ))}
-                </SelectGroup>
-              </SelectContent>
-            </Select>
-          </Field>
-          <Field orientation="horizontal">
-            <FieldLabel className="text-md">Budget:</FieldLabel>
-            <Input
-              type="number"
-              className="text-right w-32"
-              value={team.budget}
-              onChange={(e) =>
-                setTeam({
-                  ...team,
-                  budget: Math.min(Math.max(parseInt(e.target.value) || 0, 0), 10_000_000),
-                })
-              }
-            />
-            <FieldLabel className="text-md">GP</FieldLabel>
-          </Field>
-          <Field orientation="horizontal">
-            <FieldLabel className="text-md">Player value increase:</FieldLabel>
-            <Switch
-              id="advancements-cost-gold"
-              checked={team.valueIncrease}
-              onCheckedChange={(checked) => setTeam({ ...team, valueIncrease: checked })}
-            />
-          </Field>
-        </FieldGroup>
-        <Button
-          className="cursor-pointer"
-          onClick={() =>
-            downloadPDF(
-              team,
-              costOfReRolls,
-              costOfAssistantCoaches,
-              costOfCheerleaders,
-              costOfDedicatedFans,
-              costOfApothecary,
-              getTreasury(),
-              getPlayerValueTotal(),
-              getSidelineStaffValue(),
-              getInducementsValue(),
-              getTeamValue(),
-              availableInducements,
-              getPlayerProfile,
-              getPlayerValue,
-              formatCost,
-            )
+      <Collapsible>
+        <CollapsibleTrigger
+          render={
+            <Button variant={null} className="text-sm font-bold px-0 cursor-pointer">
+              Settings
+              <HugeiconsIcon
+                icon={ArrowDown01Icon}
+                className="ml-auto group-data-panel-open/button:rotate-180"
+              />
+            </Button>
           }
-        >
-          Download PDF
-        </Button>
-      </div>
-      <Separator />
+        />
+        <Separator />
+        <CollapsibleContent>
+          <div className="flex flex-wrap gap-5 my-5">
+            <FieldGroup className="grid max-w-xl grid-cols-3">
+              <Field orientation="horizontal">
+                <FieldLabel className="text-md">Variant:</FieldLabel>
+                <Select
+                  items={Object.entries(variants).map(([key, label]) => ({ label, value: key }))}
+                  value={team.variant}
+                  onValueChange={(value) => value && setVariant(value)}
+                >
+                  <SelectTrigger className="w-32">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      <SelectLabel>Variants</SelectLabel>
+                      {Object.entries(variants).map(([key, label]) => (
+                        <SelectItem key={key} value={key}>
+                          {label}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+              </Field>
+              <Field orientation="horizontal">
+                <FieldLabel className="text-md">Budget:</FieldLabel>
+                <Input
+                  type="number"
+                  className="text-right w-32"
+                  value={team.budget}
+                  onChange={(e) =>
+                    setTeam({
+                      ...team,
+                      budget: Math.min(Math.max(parseInt(e.target.value) || 0, 0), 10_000_000),
+                    })
+                  }
+                />
+                <FieldLabel className="text-md">GP</FieldLabel>
+              </Field>
+              <Field orientation="horizontal">
+                <FieldLabel className="text-md">Player value increase:</FieldLabel>
+                <Switch
+                  id="advancements-cost-gold"
+                  checked={team.valueIncrease}
+                  onCheckedChange={(checked) => setTeam({ ...team, valueIncrease: checked })}
+                />
+              </Field>
+            </FieldGroup>
+          </div>
+          <Separator />
+        </CollapsibleContent>
+      </Collapsible>
       <div className="flex flex-wrap gap-5">
-        <table id="team-table-1">
+        <table id="team-table-1" className="mr-auto">
           <tbody>
             <tr>
               <td>Team Name:</td>
@@ -692,7 +683,7 @@ function Team() {
             </tr>
           </tbody>
         </table>
-        <table id="team-table-2">
+        <table id="team-table-2" className="mr-auto">
           <tbody>
             <tr>
               <td>Team Re-Rolls:</td>
@@ -910,13 +901,43 @@ function Team() {
           renderPlayerChar={renderPlayerChar}
         />
       </div>
-      <div className="flex flex-wrap gap-5">
-        <Inducements
-          teamInducements={team.inducements}
-          availableInducements={availableInducements}
-          setInducement={setInducement}
-          formatCost={formatCost}
-        />
+      <div className="grid grid-cols-2 gap-5">
+        <div className="p-3 border">
+          <Inducements
+            teamInducements={team.inducements}
+            availableInducements={availableInducements}
+            setInducement={setInducement}
+            formatCost={formatCost}
+          />
+        </div>
+        <div className="p-3 border"></div>
+      </div>
+      <div className="flex justify-center">
+        <Button
+          size="lg"
+          className="cursor-pointer text-sm"
+          onClick={() =>
+            downloadPDF(
+              team,
+              costOfReRolls,
+              costOfAssistantCoaches,
+              costOfCheerleaders,
+              costOfDedicatedFans,
+              costOfApothecary,
+              getTreasury(),
+              getPlayerValueTotal(),
+              getSidelineStaffValue(),
+              getInducementsValue(),
+              getTeamValue(),
+              availableInducements,
+              getPlayerProfile,
+              getPlayerValue,
+              formatCost,
+            )
+          }
+        >
+          Download <HugeiconsIcon icon={Pdf01Icon} className="ml-auto" />
+        </Button>
       </div>
       <Dialog open={showRosterDetails} onOpenChange={setShowRosterDetails}>
         <DialogContent className="roster-details-dialog">
