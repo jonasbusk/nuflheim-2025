@@ -368,9 +368,11 @@ export const rosters: Roster[] = [
     favouredOf: [],
     playerProfiles: [
       { key: "a", position: "Bretonnian Squire", keywords: [keywords.human, keywords.lineman], cost: 50_000, ma: 6, st: 3, ag: 3, pa: 4, av: 8, skills: ["wrestle"], primary: "G", secondary: "AS", qty: 16 },
-      { key: "b", position: "Bretonnian Knight Catcher", keywords: [keywords.catcher, keywords.human], cost: 85_000, ma: 7, st: 3, ag: 3, pa: 4, av: 9, skills: ["catch", "dauntless", "nervesOfSteel"], primary: "AG", secondary: "S", qty: 2 },
+      // FAQ: Add the Hit and Run skill and change cost to 90_000.
+      { key: "b", position: "Bretonnian Knight Catcher", keywords: [keywords.catcher, keywords.human], cost: 90_000, ma: 7, st: 3, ag: 3, pa: 4, av: 9, skills: ["catch", "dauntless", "hitAndRun", "nervesOfSteel"], primary: "AG", secondary: "S", qty: 2 },
       { key: "c", position: "Bretonnian Knight Thrower", keywords: [keywords.human, keywords.thrower], cost: 80_000, ma: 6, st: 3, ag: 3, pa: 3, av: 9, skills: ["dauntless", "nervesOfSteel", "pass"], primary: "GP", secondary: "AS", qty: 2 },
-      { key: "d", position: "Grail Knight", keywords: [keywords.blitzer, keywords.human], cost: 95_000, ma: 7, st: 3, ag: 3, pa: 4, av: 10, skills: ["block", "dauntless", "steadyFooting"], primary: "GS", secondary: "A", qty: 2 },
+      // FAQ: Change ST to 4 and change cost to 100_000.
+      { key: "d", position: "Grail Knight", keywords: [keywords.blitzer, keywords.human], cost: 100_000, ma: 7, st: 4, ag: 3, pa: 4, av: 10, skills: ["block", "dauntless", "steadyFooting"], primary: "GS", secondary: "A", qty: 2 },
     ],
     costOfReRolls: 60_000,
     apothecaryAllowed: true,
@@ -459,7 +461,8 @@ export const rosters: Roster[] = [
       { key: "b", position: "Dwarf Runner", keywords: [keywords.dwarf, keywords.runner], cost: 80_000, ma: 6, st: 3, ag: 3, pa: 4, av: 9, skills: ["sprint", "sureHands", "thickSkull"], primary: "GP", secondary: "AS", qty: 2 },
       { key: "c", position: "Dwarf Blitzer", keywords: [keywords.blitzer, keywords.dwarf], cost: 100_000, ma: 5, st: 3, ag: 4, pa: 4, av: 10, skills: ["block", "divingTackle", "tackle", "thickSkull"], primary: "GS", secondary: "P", qty: 2 },
       { key: "d", position: "Troll Slayer", keywords: [keywords.dwarf, keywords.special], cost: 95_000, ma: 5, st: 3, ag: 4, pa: 5, av: 9, skills: ["block", "dauntless", "frenzy", "hatredTroll", "thickSkull"], primary: "GS", secondary: "D", qty: 2 },
-      { key: "e", position: "Deathroller", keywords: [keywords.bigGuy, keywords.dwarf, keywords.special], cost: 170_000, ma: 5, st: 7, ag: 5, pa: undefined, av: 11, skills: ["breakTackle", "dirtyPlayer", "juggernaut", "loner4", "mightyBlow", "noBall", "secretWeapon", "standFirm"], primary: "DS", secondary: "G", qty: 1 },
+      // FAQ: Change cost to 120_000.
+      { key: "e", position: "Deathroller", keywords: [keywords.bigGuy, keywords.dwarf, keywords.special], cost: 120_000, ma: 5, st: 7, ag: 5, pa: undefined, av: 11, skills: ["breakTackle", "dirtyPlayer", "juggernaut", "loner4", "mightyBlow", "noBall", "secretWeapon", "standFirm"], primary: "DS", secondary: "G", qty: 1 },
     ],
     costOfReRolls: 60_000,
     apothecaryAllowed: true,
@@ -725,7 +728,8 @@ export const rosters: Roster[] = [
       { key: "b", position: "Goblin Lineman", keywords: [keywords.goblin, keywords.lineman], cost: 40_000, ma: 6, st: 2, ag: 3, pa: 4, av: 8, skills: ["dodge", "rightStuff", "stunty"], primary: "AD", secondary: "GPS", qty: 4 },
       { key: "c", position: "Orc Thrower", keywords: [keywords.orc, keywords.thrower], cost: 75_000, ma: 6, st: 3, ag: 3, pa: 3, av: 9, skills: ["pass", "sureHands"], primary: "GP", secondary: "ADS", qty: 2 },
       { key: "d", position: "Orc Blitzer", keywords: [keywords.blitzer, keywords.orc], cost: 85_000, ma: 6, st: 3, ag: 3, pa: 4, av: 10, skills: ["block", "breakTackle"], primary: "GS", secondary: "AD", qty: 2 },
-      { key: "e", position: "Big Un Blocker", keywords: [keywords.blocker, keywords.orc], cost: 95_000, ma: 5, st: 4, ag: 4, pa: 6, av: 10, skills: ["mightyBlow", "taunt", "thickSkull", "unsteady"], primary: "GS", secondary: "AD", qty: 2 },
+      // FAQ: Move General (G) from primary to secondary skill access.
+      { key: "e", position: "Big Un Blocker", keywords: [keywords.blocker, keywords.orc], cost: 95_000, ma: 5, st: 4, ag: 4, pa: 6, av: 10, skills: ["mightyBlow", "taunt", "thickSkull", "unsteady"], primary: "S", secondary: "ADG", qty: 2 },
       { key: "f", position: "Troll", keywords: [keywords.bigGuy, keywords.troll], cost: 115_000, ma: 4, st: 5, ag: 5, pa: 5, av: 10, skills: ["alwaysHungry", "loner4", "mightyBlow", "projectileVomit", "reallyStupid", "regeneration", "throwTeamMate"], primary: "S", secondary: "AGP", qty: 1 },
     ],
     costOfReRolls: 60_000,
@@ -995,7 +999,8 @@ export function getAvailableInducements(team: TeamState): AvailableInducement[] 
     result.push({ key: "despMeas", max: 5, cost: 50_000 });
   } else {
     // variant standard
-    result.push({ key: "prayers", max: 3, cost: 10_000 });
+    // FAQ: Change cost from 10_000 to 25_000.
+    result.push({ key: "prayers", max: 3, cost: 25_000 });
     result.push({ key: "coaches", max: 5, cost: 20_000 });
     result.push({ key: "cheers", max: 5, cost: 5_000 });
     result.push({ key: "mascot", max: 1, cost: 25_000 });
