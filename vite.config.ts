@@ -11,5 +11,5 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
-  base: "/nuflheim2/",
+  base: "/nuflheim-2025/",
 });

@@ -1,6 +1,6 @@
-# Nuflheim Team Draft List
+# Nuflheim Team Draft List 2025
 
-An unofficial Team Draft List for Blood Bowl.
+An unofficial and non-commercial Team Draft List for Blood Bowl 2025.
 
 This project was initialised with `$ npm create vite@latest` and styled with `shadcn/ui`.
 
