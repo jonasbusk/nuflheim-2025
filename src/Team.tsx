@@ -1,5 +1,6 @@
 import { useState, type JSX } from "react";
 
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import {
@@ -28,7 +29,13 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowDown01Icon, Pdf01Icon, ViewIcon } from "@hugeicons/core-free-icons";
+import {
+  Alert02Icon,
+  ArrowDown01Icon,
+  Cancel01Icon,
+  Pdf01Icon,
+  ViewIcon,
+} from "@hugeicons/core-free-icons";
 
 import {
   type TeamState,
@@ -79,6 +86,7 @@ function Team() {
   const [team, setTeam] = useTeamUrlState(defaultTeam);
 
   // Store the state of the player details dialog and the selected player number
+  const [showDevNotice, setShowDevNotice] = useState(true);
   const [showPlayerDetails, setShowPlayerDetails] = useState(false);
   const [showPlayerNumber, setShowPlayerNumber] = useState<number>(0);
 
@@ -491,6 +499,30 @@ function Team() {
 
   return (
     <div className="team flex flex-col gap-5">
+      {showDevNotice && (
+        <Alert>
+          <HugeiconsIcon icon={Alert02Icon} />
+          <AlertTitle>Work in progress</AlertTitle>
+          <AlertDescription>
+            This page is under active development and subject to change. Team state saved in the URL
+            may become invalid in future versions. Please report any issues on{" "}
+            <a href="https://github.com/jonasbusk/nuflheim-2025" target="_blank">
+              GitHub
+            </a>
+            .
+          </AlertDescription>
+          <AlertAction>
+            <Button
+              variant="ghost"
+              size="icon-xs"
+              aria-label="Dismiss notice"
+              onClick={() => setShowDevNotice(false)}
+            >
+              <HugeiconsIcon icon={Cancel01Icon} />
+            </Button>
+          </AlertAction>
+        </Alert>
+      )}
       <Collapsible>
         <CollapsibleTrigger
           render={
