@@ -902,7 +902,7 @@ function Team() {
         />
       </div>
       <div className="grid grid-cols-2 gap-5">
-        <div className="p-3 border">
+        <div className="p-3 border-shadow">
           <Inducements
             teamInducements={team.inducements}
             availableInducements={availableInducements}
@@ -910,7 +910,7 @@ function Team() {
             formatCost={formatCost}
           />
         </div>
-        <div className="p-3 border"></div>
+        <div className="p-3 border-shadow"></div>
       </div>
       <div className="flex justify-center">
         <Button

@@ -136,13 +136,18 @@ footer {
   }
 }
 
+.border-shadow {
+  border: 1px solid var(--border);
+  box-shadow: 0 0 10px var(--border);
+}
+
 .player-table {
   border-collapse: collapse;
   line-height: normal;
   font-size: 0.8rem;
   width: 100%;
-  border: 1px solid var(--border);
-  box-shadow: 0 0 10px var(--border);
+  /* border: 1px solid var(--border); */
+  /* box-shadow: 0 0 10px var(--border); */
 }
 
 /* .player-table tr:nth-child(even) {

@@ -130,7 +130,7 @@ function PlayerTable({
   }
 
   return (
-    <table className="player-table">
+    <table className="player-table border-shadow">
       <thead>
         <tr>
           <th title="Player number"></th>
